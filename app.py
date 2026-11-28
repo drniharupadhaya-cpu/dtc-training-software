@@ -799,7 +799,6 @@ elif main_module == "4. Training Knowledge Bank":
         return url
 
     kb_hierarchy = {
-        "NVBDCP (Vector Borne Diseases)": ["MALARIA", "DENGUE", "CHICKEN GUNIA", "FILERIA"],
         "Maternal Health": ["SBA", "DAKSHTA training",],
         "Child Health": [
             "RBSK - 5 DAYS", "MO DELIVERY POINT RBSK", "RBSK REFRESHER ANM",
@@ -816,15 +815,16 @@ elif main_module == "4. Training Knowledge Bank":
         "Nutrition": ["ANEMIA MUKT ABHIYAN", "NATIONAL DEWORMING DAY", "EAT RIGHT TOOL KIT", "SAM"],
         "Communicable Diseases": ["NVBDCP", "NTEP", "NLEP", "NVHCP", "NACP",],
         "Monitoring & Evaluation": ["SATHI", "HMIS", "TECHO+"],
+        "IHIP Protocols": ["IHIP-P", "IHIP-L", "IHIP-S", "EPIDEMIC RESPONSE"],
         "Quality Assurance": ["NQAS", "KAYAKLP", "PMJAY", "ABDM"],
         "Financial Programs": ["JAS", "RKS", "VHSNC", "PMMVY"],
-        "OTHERS": [
-            "NPCCHH", "NRCP", "NPC", "SNACK BITE", "INFECTION CONTROL"
-        ],
-        "IHIP Protocols": ["IHIP-P", "IHIP-L", "IHIP-S", "EPIDEMIC RESPONSE"],
         "Infection Control & Bio-Waste": [
             "HAND HEIGINE", "PPE KITS DOFFING DONNING",
             "CLANING", "STERILISATION", "WASTE MANGEMENT"
+        "OTHERS": [
+            "NPCCHH", "NRCP", "NPC", "SNACK BITE", "INFECTION CONTROL"
+        ], 
+        
         ],
     }
 
