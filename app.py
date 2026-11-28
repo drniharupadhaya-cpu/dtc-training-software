@@ -799,21 +799,21 @@ elif main_module == "4. Training Knowledge Bank":
         return url
 
     kb_hierarchy = {
-        "Maternal Health": ["SBA", "DAKSHTA training",],
+        "Maternal Health": ["SBA", "DAKSHTA training"],
         "Child Health": [
             "RBSK - 5 DAYS", "MO DELIVERY POINT RBSK", "RBSK REFRESHER ANM",
             "NSSK", "SAANS", "IMNCI", "IYCF", "IMMUNIZATION", "HBYC", "KMC", "AEFI", "AMB"
         ],
         "Adolescent Health": ["AFHS", "PEER EDUCTER", "NODAL TEACHER", "SHWP"],
         "FP / Reproductive Health": ["RTI/STI", "IUCD+ PPIUCD", "NEW CONTRACEPTIVES", "FP LIMS"],
-        "NCD (Non-Communicable Diseases)": ["CANCER SCREENING", "DIABETES", "HYPERTENSION", "NAFLD", ],
+        "NCD (Non-Communicable Diseases)": ["CANCER SCREENING", "DIABETES", "HYPERTENSION", "NAFLD"],
         "OEEE (Eye, Ear, Nose, Oral, Emergency)": ["ORAL", "EYE", "ENT", "EMERGENCY"],
         "EPMNS & Elderly Care": [
             "NPHCE-ELDERLY CARE", "PALLIATIVE CARE",
             "NMHP-MENTAL HEALTH AND NEUROLOGICAL SUBSTANCE"
         ],
         "Nutrition": ["ANEMIA MUKT ABHIYAN", "NATIONAL DEWORMING DAY", "EAT RIGHT TOOL KIT", "SAM"],
-        "Communicable Diseases": ["NVBDCP", "NTEP", "NLEP", "NVHCP", "NACP",],
+        "Communicable Diseases": ["NVBDCP", "NTEP", "NLEP", "NVHCP", "NACP"],
         "Monitoring & Evaluation": ["SATHI", "HMIS", "TECHO+"],
         "IHIP Protocols": ["IHIP-P", "IHIP-L", "IHIP-S", "EPIDEMIC RESPONSE"],
         "Quality Assurance": ["NQAS", "KAYAKLP", "PMJAY", "ABDM"],
@@ -821,8 +821,9 @@ elif main_module == "4. Training Knowledge Bank":
         "Infection Control & Bio-Waste": [
             "HAND HEIGINE", "PPE KITS DOFFING DONNING",
             "CLANING", "STERILISATION", "WASTE MANGEMENT"
+        ],
         "OTHERS": [
-            "NPCCHH", "NRCP", "NPC", "SNACK BITE", "INFECTION CONTROL"        
+            "NPCCHH", "NRCP", "NPC", "SNACK BITE", "INFECTION CONTROL"
         ],
     }
 
