@@ -779,124 +779,257 @@ elif main_module == "3. Training Database":
 # ==========================================
 elif main_module == "4. Training Knowledge Bank":
     st.title("📚 Knowledge Bank & Training Resource Repository")
-    st.markdown("Explore district training materials, guidelines, operational modules, and multi-tier cascading resources.")
+    st.markdown(
+        "Explore district training materials, guidelines, operational modules, "
+        "and multi-tier cascading resources."
+    )
 
-    # Master cascading hierarchy (Preserved completely)
+    def _clean_title(raw_title: str) -> str:
+        text = str(raw_title or "").strip()
+        if len(text) >= 2 and text.startswith('"') and text.endswith('"'):
+            text = text[1:-1].strip()
+        return text
+
+    def _normalize_resource_url(raw_url: str, file_type: str = "") -> str:
+        url = str(raw_url or "").strip()
+        ftype = str(file_type or "").strip().upper()
+        if "docs.google.com/presentation/d/" in url and "/edit" in url:
+            base_url = url.split("/edit", 1)[0]
+            return f"{base_url}/preview" if ftype == "PPTX" else f"{base_url}/export?format=pdf"
+        return url
+
     kb_hierarchy = {
         "NVBDCP (Vector Borne Diseases)": ["MALARIA", "DENGUE", "CHICKEN GUNIA", "FILERIA"],
         "Maternal Health": ["SBA", "DAKSHTA training"],
-        "Child Health": ["RBSK - 5 DAYS", "MO DELIVERY POINT RBSK", "RBSK REFRESHER ANM", "NSSK", "SAANS", "IMNCI", "IYCF", "IMMUNIZATION", "HBYC", "KMC", "AEFI", "AMB"],
+        "Child Health": [
+            "RBSK - 5 DAYS", "MO DELIVERY POINT RBSK", "RBSK REFRESHER ANM",
+            "NSSK", "SAANS", "IMNCI", "IYCF", "IMMUNIZATION", "HBYC", "KMC", "AEFI", "AMB"
+        ],
         "Adolescent Health": ["AFHS", "PEER EDUCTER", "NODAL TEACHER"],
         "FP / Reproductive Health": ["RTI/STI", "IUCD+ PPIUCD", "NEW CONTRACEPTIVES", "FP LIMS"],
         "NCD (Non-Communicable Diseases)": ["CANCER SCREENING", "DIABETES", "HYPERTENSION", "NMHP"],
         "OEEE (Eye, Ear, Nose, Oral, Emergency)": ["ORAL", "EYE", "ENT", "EMERGENCY"],
-        "EPMNS & Elderly Care": ["NPHCE", "ELDERLY CARE", "PALLIATIVE CARE", "MENTAL HELATH AND NEUROLOGICAL SUBSTANCE"],
+        "EPMNS & Elderly Care": [
+            "NPHCE", "ELDERLY CARE", "PALLIATIVE CARE",
+            "MENTAL HELATH AND NEUROLOGICAL SUBSTANCE"
+        ],
         "Nutrition": ["ANEMIA MUKT ABHIYAN", "NATIONAL DEWORMING DAY", "EAT RIGHT TOOL KIT", "SAM"],
         "Monitoring & Evaluation": ["SATHI", "HMIS"],
         "Quality Assurance": ["NQAS", "KAYAKLP", "PMJAY", "ABDM"],
-        "NTEP & National Programs": ["NVBDCP", "IHIP", "NLEP", "NTCP", "NPCCHH", "NVHCP", "NACP", "NRCP", "NPC", "JAS", "SNACK BITE", "INFECTION CONTROL"],
+        "NTEP & National Programs": [
+            "NVBDCP", "IHIP", "NLEP", "NTCP", "NPCCHH", "NVHCP",
+            "NACP", "NRCP", "NPC", "JAS", "SNACK BITE", "INFECTION CONTROL"
+        ],
         "IHIP Protocols": ["IHIP-P", "IHIP-L", "IHIP-S", "EPIDEMIC RESPONSE"],
         "Tuberculosis Sub-Divisions": ["PULMONERY TB", "EXTRAPUMONARY TB"],
-        "Infection Control & Bio-Waste": ["HAND HEIGINE", "PPE KITS DOFFING DONNING", "CLANING", "STERILISATION", "WASTE MANGEMENT"]
+        "Infection Control & Bio-Waste": [
+            "HAND HEIGINE", "PPE KITS DOFFING DONNING",
+            "CLANING", "STERILISATION", "WASTE MANGEMENT"
+        ],
     }
 
     col_filter1, col_filter2 = st.columns(2)
     with col_filter1:
-        selected_category = st.selectbox("📂 Select Primary Training Domain", list(kb_hierarchy.keys()), key="kb_cat_select")
+        selected_category = st.selectbox(
+            "📂 Select Primary Training Domain",
+            list(kb_hierarchy.keys()),
+            key="kb_cat_select",
+        )
     with col_filter2:
         sub_modules = kb_hierarchy.get(selected_category, ["General Resources"])
-        selected_sub_module = st.selectbox("📑 Select Cascading Training Module", sub_modules, key="kb_sub_select")
+        selected_sub_module = st.selectbox(
+            "📑 Select Cascading Training Module",
+            sub_modules,
+            key="kb_sub_select",
+        )
 
     st.markdown("---")
     st.subheader(f"🎯 Training Resource Hub: **{selected_sub_module}**")
     st.markdown(f"*Parent Domain:* `{selected_category}`")
 
-    # Fetch live files from Google Sheet tab 'KNOWLEDGE_BANK'
-    kb_df = load_knowledge_bank_data()
-    
-    # Filter sheet records matching the selected domain and sub-module
+    try:
+        kb_df = load_knowledge_bank_data()
+    except Exception as e:
+        st.warning(f"Could not load KNOWLEDGE_BANK sheet right now: {e}")
+        kb_df = pd.DataFrame()
+
     sheet_resources = pd.DataFrame()
-    if not kb_df.empty and 'DOMAIN' in kb_df.columns and 'SUB_MODULE' in kb_df.columns:
-        sheet_resources = kb_df[
-            (kb_df['DOMAIN'].astype(str).str.strip().str.upper() == str(selected_category).strip().upper()) &
-            (kb_df['SUB_MODULE'].astype(str).str.strip().str.upper() == str(selected_sub_module).strip().upper()) &
-            (kb_df['FILE_TITLE'].astype(str).str.strip() != "")
-        ]
+    if (
+        isinstance(kb_df, pd.DataFrame)
+        and not kb_df.empty
+        and {"DOMAIN", "SUB_MODULE", "FILE_TITLE"}.issubset(set(kb_df.columns))
+    ):
+        domain_match = (
+            kb_df["DOMAIN"].astype(str).str.strip().str.upper()
+            == str(selected_category).strip().upper()
+        )
+        sub_match = (
+            kb_df["SUB_MODULE"].astype(str).str.strip().str.upper()
+            == str(selected_sub_module).strip().upper()
+        )
+        title_present = kb_df["FILE_TITLE"].astype(str).str.strip() != ""
+        sheet_resources = kb_df[domain_match & sub_match & title_present].copy()
+
+    has_file_type = not sheet_resources.empty and "FILE_TYPE" in sheet_resources.columns
+    type_upper = (
+        sheet_resources["FILE_TYPE"].astype(str).str.strip().str.upper()
+        if has_file_type
+        else pd.Series(dtype=str)
+    )
 
     res_tab1, res_tab2, res_tab3, res_tab4 = st.tabs([
-        "📖 Guidelines & Manuals (PDF)", 
-        "📊 Training Slide Decks (PPTX)", 
-        "🎥 Demonstration & Training Videos", 
-        "📝 Checklists & Pre/Post Tests"
+        "📖 Guidelines & Manuals (PDF)",
+        "📊 Training Slide Decks (PPTX)",
+        "🎥 Demonstration & Training Videos",
+        "📝 Checklists & Pre/Post Tests",
     ])
+
+    safe_key_base = f"{selected_category}_{selected_sub_module}".replace(" ", "_")
 
     with res_tab1:
         st.markdown(f"#### Official Guidelines for {selected_sub_module}")
-        pdf_records = sheet_resources[sheet_resources['FILE_TYPE'].astype(str).str.upper().str.contains("PDF")] if not sheet_resources.empty else pd.DataFrame()
-        
+        pdf_records = (
+            sheet_resources[type_upper.str.contains("PDF", na=False)]
+            if has_file_type
+            else pd.DataFrame()
+        )
+
         if not pdf_records.empty:
             for _, row in pdf_records.iterrows():
+                title_clean = _clean_title(row.get("FILE_TITLE", ""))
+                desc_text = str(row.get("DESCRIPTION") or "").strip() or "Official Guidelines & SOPs"
+                file_url = _normalize_resource_url(row.get("FILE_URL", ""), "PDF")
                 col_d1, col_d2 = st.columns([3, 1])
                 with col_d1:
-                    st.markdown(f"📄 **{row['FILE_TITLE']}**")
-                    st.caption(row.get('DESCRIPTION', 'Official Guidelines & SOPs'))
+                    st.markdown(f"📄 **{title_clean}**")
+                    st.caption(desc_text)
                 with col_d2:
-                    st.markdown(f"[📥 Download PDF]({row['FILE_URL']})", unsafe_allow_html=True)
+                    if file_url:
+                        st.link_button("📥 Open PDF", file_url)
+                    else:
+                        st.caption("No link provided")
                 st.divider()
         else:
-            st.info(f"Standard Operating Procedures (SOPs) and National Guidelines for {selected_sub_module} issued by MoHFW & State Health Department.")
+            st.info(
+                f"No PDF uploaded in KNOWLEDGE_BANK for {selected_sub_module} yet. "
+                "Sample guideline below:"
+            )
             st.download_button(
-                label=f"📥 Download {selected_sub_module} Official Guideline (PDF)",
-                data=b"Mock PDF Content for Training Material",
+                label=f"📥 Download {selected_sub_module} Sample Guideline (PDF)",
+                data=f"Sample PDF guideline for {selected_sub_module}".encode("utf-8"),
                 file_name=f"{selected_sub_module.replace(' ', '_')}_Guideline.pdf",
                 mime="application/pdf",
-                key=f"def_pdf_{selected_sub_module}"
+                key=f"def_pdf_{safe_key_base}",
             )
 
     with res_tab2:
-        st.markdown(f"#### District Training Presentations")
-        pptx_records = sheet_records[sheet_records['FILE_TYPE'].astype(str).str.upper().str.contains("PPT")] if not sheet_resources.empty else pd.DataFrame()
-        
+        st.markdown("#### District Training Presentations")
+        pptx_records = (
+            sheet_resources[type_upper.str.contains("PPT", na=False)]
+            if has_file_type
+            else pd.DataFrame()
+        )
+
         if not pptx_records.empty:
             for _, row in pptx_records.iterrows():
+                title_clean = _clean_title(row.get("FILE_TITLE", ""))
+                desc_text = str(row.get("DESCRIPTION") or "").strip() or "Master Presentation Deck"
+                raw_url = str(row.get("FILE_URL") or "").strip()
+                view_url = _normalize_resource_url(raw_url, "PPTX")
                 col_p1, col_p2 = st.columns([3, 1])
                 with col_p1:
-                    st.markdown(f"📊 **{row['FILE_TITLE']}**")
-                    st.caption(row.get('DESCRIPTION', 'Master Presentation Deck'))
+                    st.markdown(f"📊 **{title_clean}**")
+                    st.caption(desc_text)
                 with col_p2:
-                    st.markdown(f"[📥 Download PPTX]({row['FILE_URL']})", unsafe_allow_html=True)
+                    if view_url:
+                        st.link_button("📊 Open Deck", view_url)
+                    else:
+                        st.caption("No link provided")
                 st.divider()
         else:
-            st.write("Train-the-Trainer (ToT) slide decks used for district-level rollout and capacity building.")
+            st.write(
+                "Train-the-Trainer (ToT) slide decks used for district-level rollout "
+                "and capacity building."
+            )
             st.download_button(
-                label=f"📥 Download {selected_sub_module} Master Presentation (PPTX)",
-                data=b"Mock PPTX Content",
+                label=f"📥 Download {selected_sub_module} Sample Presentation (PPTX)",
+                data=f"Sample PPTX deck for {selected_sub_module}".encode("utf-8"),
                 file_name=f"{selected_sub_module.replace(' ', '_')}_Presentation.pptx",
                 mime="application/vnd.openxmlformats-officedocument.presentationml.presentation",
-                key=f"def_pptx_{selected_sub_module}"
+                key=f"def_pptx_{safe_key_base}",
             )
 
     with res_tab3:
-        st.markdown(f"#### Video Resources & Skill Station Walkthroughs")
-        video_records = sheet_records[sheet_records['FILE_TYPE'].astype(str).str.upper().str.contains("VIDEO|MP4|YOUTUBE")] if not sheet_resources.empty else pd.DataFrame()
-        
+        st.markdown("#### Video Resources & Skill Station Walkthroughs")
+        video_records = (
+            sheet_resources[type_upper.str.contains("VIDEO|MP4|YOUTUBE", na=False)]
+            if has_file_type
+            else pd.DataFrame()
+        )
+
         if not video_records.empty:
             for _, row in video_records.iterrows():
-                st.markdown(f"🎥 **{row['FILE_TITLE']}**")
-                st.video(row['FILE_URL'])
+                title_clean = _clean_title(row.get("FILE_TITLE", ""))
+                st.markdown(f"🎥 **{title_clean}**")
+                if str(row.get("DESCRIPTION") or "").strip():
+                    st.caption(str(row["DESCRIPTION"]).strip())
+                video_url = str(row.get("FILE_URL") or "").strip()
+                if video_url:
+                    st.video(video_url)
+                else:
+                    st.info("No video URL found for this entry.")
         else:
-            st.video("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
-            st.caption(f"Official Ministry video tutorial covering practical clinical/field protocols for {selected_sub_module}.")
+            st.info(
+                f"No demonstration video in KNOWLEDGE_BANK for {selected_sub_module} yet."
+            )
 
     with res_tab4:
-        st.markdown(f"#### Assessment Tools & Evaluation Forms")
-        st.write("Pre-test and Post-test question banks, validation check-sheets, and monitoring feedback forms.")
-        col_form1, col_form2 = st.columns(2)
-        with col_form1:
-            st.button(f"📋 Generate Pre/Post Test (Google Form Link)", key=f"test_{selected_sub_module}")
-        with col_form2:
-            st.button(f"📊 Download Field Evaluation Sheet (Excel)", key=f"eval_{selected_sub_module}")
+        st.markdown("#### Assessment Tools & Evaluation Forms")
+        st.write(
+            "Pre-test and Post-test question banks, validation check-sheets, "
+            "and monitoring feedback forms."
+        )
+        form_records = (
+            sheet_resources[
+                type_upper.str.contains("FORM|TEST|CHECKLIST|SHEET|EXCEL|XLSX", na=False)
+            ]
+            if has_file_type
+            else pd.DataFrame()
+        )
 
+        if not form_records.empty:
+            for _, row in form_records.iterrows():
+                title_clean = _clean_title(row.get("FILE_TITLE", ""))
+                desc_text = str(row.get("DESCRIPTION") or "").strip() or "Assessment / Evaluation Resource"
+                file_url = str(row.get("FILE_URL") or "").strip()
+                col_f1, col_f2 = st.columns([3, 1])
+                with col_f1:
+                    st.markdown(f"📝 **{title_clean}**")
+                    st.caption(desc_text)
+                with col_f2:
+                    if file_url:
+                        st.link_button("🔗 Open Resource", file_url)
+        else:
+            col_form1, col_form2 = st.columns(2)
+            with col_form1:
+                if st.button(
+                    "📋 Generate Pre/Post Test (Google Form Link)",
+                    key=f"test_{safe_key_base}",
+                ):
+                    st.info(
+                        f"Add a row in KNOWLEDGE_BANK with DOMAIN='{selected_category}', "
+                        f"SUB_MODULE='{selected_sub_module}', FILE_TYPE='FORM', and your "
+                        "Google Form URL in FILE_URL."
+                    )
+            with col_form2:
+                if st.button(
+                    "📊 Download Field Evaluation Sheet (Excel)",
+                    key=f"eval_{safe_key_base}",
+                ):
+                    st.info(
+                        f"Add a row in KNOWLEDGE_BANK with FILE_TYPE='SHEET' and your "
+                        "evaluation sheet/template URL in FILE_URL."
+                    )
 
 # ==========================================
 # --- MODULE 5: ABOUT US ---
