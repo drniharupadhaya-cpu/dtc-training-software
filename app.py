@@ -822,9 +822,7 @@ elif main_module == "4. Training Knowledge Bank":
             "HAND HEIGINE", "PPE KITS DOFFING DONNING",
             "CLANING", "STERILISATION", "WASTE MANGEMENT"
         "OTHERS": [
-            "NPCCHH", "NRCP", "NPC", "SNACK BITE", "INFECTION CONTROL"
-        ], 
-        
+            "NPCCHH", "NRCP", "NPC", "SNACK BITE", "INFECTION CONTROL"        
         ],
     }
 
