@@ -805,15 +805,16 @@ elif main_module == "4. Training Knowledge Bank":
             "RBSK - 5 DAYS", "MO DELIVERY POINT RBSK", "RBSK REFRESHER ANM",
             "NSSK", "SAANS", "IMNCI", "IYCF", "IMMUNIZATION", "HBYC", "KMC", "AEFI", "AMB"
         ],
-        "Adolescent Health": ["AFHS", "PEER EDUCTER", "NODAL TEACHER"],
+        "Adolescent Health": ["AFHS", "PEER EDUCTER", "NODAL TEACHER", "SHWP"],
         "FP / Reproductive Health": ["RTI/STI", "IUCD+ PPIUCD", "NEW CONTRACEPTIVES", "FP LIMS"],
-        "NCD (Non-Communicable Diseases)": ["CANCER SCREENING", "DIABETES", "HYPERTENSION", "NMHP"],
+        "NCD (Non-Communicable Diseases)": ["CANCER SCREENING", "DIABETES", "HYPERTENSION", "NAFLD", ],
         "OEEE (Eye, Ear, Nose, Oral, Emergency)": ["ORAL", "EYE", "ENT", "EMERGENCY"],
         "EPMNS & Elderly Care": [
-            "NPHCE", "ELDERLY CARE", "PALLIATIVE CARE",
-            "MENTAL HELATH AND NEUROLOGICAL SUBSTANCE"
+            "NPHCE-ELDERLY CARE", "PALLIATIVE CARE",
+            "NMHP-MENTAL HEALTH AND NEUROLOGICAL SUBSTANCE"
         ],
         "Nutrition": ["ANEMIA MUKT ABHIYAN", "NATIONAL DEWORMING DAY", "EAT RIGHT TOOL KIT", "SAM"],
+        "Communicable Diseases": ["NVBDCP", "NTEP", "NLEP", "NVHCP", "NRCP", "NACP",],
         "Monitoring & Evaluation": ["SATHI", "HMIS"],
         "Quality Assurance": ["NQAS", "KAYAKLP", "PMJAY", "ABDM"],
         "NTEP & National Programs": [
@@ -821,7 +822,7 @@ elif main_module == "4. Training Knowledge Bank":
             "NACP", "NRCP", "NPC", "JAS", "SNACK BITE", "INFECTION CONTROL"
         ],
         "IHIP Protocols": ["IHIP-P", "IHIP-L", "IHIP-S", "EPIDEMIC RESPONSE"],
-        "Tuberculosis Sub-Divisions": ["PULMONERY TB", "EXTRAPUMONARY TB"],
+        "Tuberculosis Sub-Divisions": ["PULMONARY TB", "EXTRAPUMONARY TB"],
         "Infection Control & Bio-Waste": [
             "HAND HEIGINE", "PPE KITS DOFFING DONNING",
             "CLANING", "STERILISATION", "WASTE MANGEMENT"
