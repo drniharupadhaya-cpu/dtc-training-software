@@ -800,7 +800,7 @@ elif main_module == "4. Training Knowledge Bank":
 
     kb_hierarchy = {
         "NVBDCP (Vector Borne Diseases)": ["MALARIA", "DENGUE", "CHICKEN GUNIA", "FILERIA"],
-        "Maternal Health": ["SBA", "DAKSHTA training", "test"],
+        "Maternal Health": ["SBA", "DAKSHTA training",],
         "Child Health": [
             "RBSK - 5 DAYS", "MO DELIVERY POINT RBSK", "RBSK REFRESHER ANM",
             "NSSK", "SAANS", "IMNCI", "IYCF", "IMMUNIZATION", "HBYC", "KMC", "AEFI", "AMB"
@@ -814,15 +814,14 @@ elif main_module == "4. Training Knowledge Bank":
             "NMHP-MENTAL HEALTH AND NEUROLOGICAL SUBSTANCE"
         ],
         "Nutrition": ["ANEMIA MUKT ABHIYAN", "NATIONAL DEWORMING DAY", "EAT RIGHT TOOL KIT", "SAM"],
-        "Communicable Diseases": ["NVBDCP", "NTEP", "NLEP", "NVHCP", "NRCP", "NACP",],
-        "Monitoring & Evaluation": ["SATHI", "HMIS"],
+        "Communicable Diseases": ["NVBDCP", "NTEP", "NLEP", "NVHCP", "NACP",],
+        "Monitoring & Evaluation": ["SATHI", "HMIS", "TECHO+"],
         "Quality Assurance": ["NQAS", "KAYAKLP", "PMJAY", "ABDM"],
-        "NTEP & National Programs": [
-            "NVBDCP", "IHIP", "NLEP", "NTCP", "NPCCHH", "NVHCP",
-            "NACP", "NRCP", "NPC", "JAS", "SNACK BITE", "INFECTION CONTROL"
+        "Financial Programs": ["JAS", "RKS", "VHSNC", "PMMVY"],
+        "OTHERS": [
+            "NPCCHH", "NRCP", "NPC", "SNACK BITE", "INFECTION CONTROL"
         ],
         "IHIP Protocols": ["IHIP-P", "IHIP-L", "IHIP-S", "EPIDEMIC RESPONSE"],
-        "Tuberculosis Sub-Divisions": ["PULMONARY TB", "EXTRAPUMONARY TB"],
         "Infection Control & Bio-Waste": [
             "HAND HEIGINE", "PPE KITS DOFFING DONNING",
             "CLANING", "STERILISATION", "WASTE MANGEMENT"
