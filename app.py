@@ -800,7 +800,7 @@ elif main_module == "4. Training Knowledge Bank":
 
     kb_hierarchy = {
         "NVBDCP (Vector Borne Diseases)": ["MALARIA", "DENGUE", "CHICKEN GUNIA", "FILERIA"],
-        "Maternal Health": ["SBA", "DAKSHTA training"],
+        "Maternal Health": ["SBA", "DAKSHTA training", "test"],
         "Child Health": [
             "RBSK - 5 DAYS", "MO DELIVERY POINT RBSK", "RBSK REFRESHER ANM",
             "NSSK", "SAANS", "IMNCI", "IYCF", "IMMUNIZATION", "HBYC", "KMC", "AEFI", "AMB"
