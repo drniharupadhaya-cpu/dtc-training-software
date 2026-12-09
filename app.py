@@ -791,12 +791,7 @@ elif main_module == "4. Training Knowledge Bank":
         return text
 
     def _normalize_resource_url(raw_url: str, file_type: str = "") -> str:
-        url = str(raw_url or "").strip()
-        ftype = str(file_type or "").strip().upper()
-        if "docs.google.com/presentation/d/" in url and "/edit" in url:
-            base_url = url.split("/edit", 1)[0]
-            return f"{base_url}/preview" if ftype == "PPTX" else f"{base_url}/export?format=pdf"
-        return url
+        return str(raw_url or "").strip()
 
     kb_hierarchy = {
         "Maternal Health": ["SBA", "DAKSHTA training"],
@@ -877,10 +872,10 @@ elif main_module == "4. Training Knowledge Bank":
     )
 
     res_tab1, res_tab2, res_tab3, res_tab4 = st.tabs([
-        "📖 Guidelines & Manuals (PDF)",
+        "📖 Guidelines & Manuals (PDF / DOC)",
         "📊 Training Slide Decks (PPTX)",
         "🎥 Demonstration & Training Videos",
-        "📝 Checklists & Pre/Post Tests",
+        "📝 Checklists, Excel (XLS/XLSX) & Tests",
     ])
 
     safe_key_base = f"{selected_category}_{selected_sub_module}".replace(" ", "_")
@@ -888,7 +883,7 @@ elif main_module == "4. Training Knowledge Bank":
     with res_tab1:
         st.markdown(f"#### Official Guidelines for {selected_sub_module}")
         pdf_records = (
-            sheet_resources[type_upper.str.contains("PDF", na=False)]
+            sheet_resources[type_upper.str.contains("PDF|DOC|WORD", na=False)]
             if has_file_type
             else pd.DataFrame()
         )
@@ -897,20 +892,21 @@ elif main_module == "4. Training Knowledge Bank":
             for _, row in pdf_records.iterrows():
                 title_clean = _clean_title(row.get("FILE_TITLE", ""))
                 desc_text = str(row.get("DESCRIPTION") or "").strip() or "Official Guidelines & SOPs"
-                file_url = _normalize_resource_url(row.get("FILE_URL", ""), "PDF")
+                ftype_label = str(row.get("FILE_TYPE") or "PDF").strip().upper()
+                file_url = _normalize_resource_url(row.get("FILE_URL", ""), ftype_label)
                 col_d1, col_d2 = st.columns([3, 1])
                 with col_d1:
                     st.markdown(f"📄 **{title_clean}**")
                     st.caption(desc_text)
                 with col_d2:
                     if file_url:
-                        st.link_button("📥 Open PDF", file_url)
+                        st.link_button(f"📥 Open {ftype_label}", file_url)
                     else:
                         st.caption("No link provided")
                 st.divider()
         else:
             st.info(
-                f"No PDF uploaded in KNOWLEDGE_BANK for {selected_sub_module} yet. "
+                f"No PDF or DOC uploaded in KNOWLEDGE_BANK for {selected_sub_module} yet. "
                 "Sample guideline below:"
             )
             st.download_button(
@@ -924,7 +920,7 @@ elif main_module == "4. Training Knowledge Bank":
     with res_tab2:
         st.markdown("#### District Training Presentations")
         pptx_records = (
-            sheet_resources[type_upper.str.contains("PPT", na=False)]
+            sheet_resources[type_upper.str.contains("PPT|SLIDE", na=False)]
             if has_file_type
             else pd.DataFrame()
         )
@@ -990,7 +986,7 @@ elif main_module == "4. Training Knowledge Bank":
         )
         form_records = (
             sheet_resources[
-                type_upper.str.contains("FORM|TEST|CHECKLIST|SHEET|EXCEL|XLSX", na=False)
+                type_upper.str.contains("FORM|TEST|CHECKLIST|SHEET|EXCEL|XLS|CSV", na=False)
             ]
             if has_file_type
             else pd.DataFrame()
@@ -1000,14 +996,15 @@ elif main_module == "4. Training Knowledge Bank":
             for _, row in form_records.iterrows():
                 title_clean = _clean_title(row.get("FILE_TITLE", ""))
                 desc_text = str(row.get("DESCRIPTION") or "").strip() or "Assessment / Evaluation Resource"
-                file_url = str(row.get("FILE_URL") or "").strip()
+                ftype_label = str(row.get("FILE_TYPE") or "Resource").strip().upper()
+                file_url = _normalize_resource_url(row.get("FILE_URL", ""), ftype_label)
                 col_f1, col_f2 = st.columns([3, 1])
                 with col_f1:
                     st.markdown(f"📝 **{title_clean}**")
                     st.caption(desc_text)
                 with col_f2:
                     if file_url:
-                        st.link_button("🔗 Open Resource", file_url)
+                        st.link_button(f"🔗 Open {ftype_label}", file_url)
         else:
             col_form1, col_form2 = st.columns(2)
             with col_form1:
@@ -1026,7 +1023,7 @@ elif main_module == "4. Training Knowledge Bank":
                     key=f"eval_{safe_key_base}",
                 ):
                     st.info(
-                        f"Add a row in KNOWLEDGE_BANK with FILE_TYPE='SHEET' and your "
+                        f"Add a row in KNOWLEDGE_BANK with FILE_TYPE='XLS' or 'XLSX' and your "
                         "evaluation sheet/template URL in FILE_URL."
                     )
 
